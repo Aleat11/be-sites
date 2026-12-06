@@ -117,6 +117,11 @@
   backdrop-filter: blur(14px) saturate(140%);
 }
 
+@utility pricing-card {
+  background: oklch(0.1 0 0 / 88%);
+  backdrop-filter: blur(22px) saturate(130%);
+}
+
 /* Gradient hairline edge on hover */
 @utility edge-lit {
   position: relative;
@@ -203,16 +208,23 @@
     display: block;
     transition: transform 0.55s cubic-bezier(0.65, 0, 0.1, 1);
   }
-  & > span:last-child {
+  &::after {
+    /* Two declarations on purpose: browsers that understand the `/ alt`
+       syntax use the second one, and the empty alt text keeps assistive
+       tech from announcing the hover layer a second time. Older browsers
+       ignore the second line and use the first. */
+    content: attr(data-text);
+    content: attr(data-text) / "";
     position: absolute;
     inset: 0;
     color: var(--color-accent);
     transform: translateY(105%);
+    transition: transform 0.55s cubic-bezier(0.65, 0, 0.1, 1);
   }
-  &:hover > span:first-child {
+  &:hover > span {
     transform: translateY(-105%);
   }
-  &:hover > span:last-child {
+  &:hover::after {
     transform: translateY(0);
   }
 }
@@ -260,5 +272,223 @@
   }
   &:hover::after {
     animation: sheen 0.85s ease forwards;
+  }
+}
+
+/* ---------- Originkit-style effects (original code, brand colours) ---------- */
+
+/* Shimmer text: light sweeping across the phrase, text stays in the DOM */
+@keyframes shimmer-slide {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@utility text-shimmer {
+  background: linear-gradient(
+    100deg,
+    oklch(0.97 0 0) 20%,
+    oklch(1 0 0) 38%,
+    oklch(0.84 0.15 196) 50%,
+    oklch(0.9 0.12 220) 60%,
+    oklch(0.97 0 0) 80%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-slide 4.5s linear infinite;
+}
+
+/* Glow button: cyan halo that brightens on hover. Pairs with btn-sheen. */
+@utility btn-glow {
+  box-shadow: 0 0 24px -4px oklch(0.84 0.15 196 / 45%);
+  transition: box-shadow 0.35s ease, transform 0.3s ease;
+  &:hover {
+    box-shadow: 0 0 44px -2px oklch(0.84 0.15 196 / 70%);
+  }
+}
+
+/* Electric border: a bright arc travelling around the frame. Falls back to
+   a static cyan-tinted border where @property is unsupported. */
+@property --ea {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes electric-spin {
+  to {
+    --ea: 360deg;
+  }
+}
+
+@utility electric-frame {
+  position: relative;
+  padding: 1.5px;
+  border-radius: calc(var(--radius-2xl) + 1.5px);
+  background: conic-gradient(
+    from var(--ea, 0deg),
+    oklch(0.84 0.15 196 / 90%),
+    oklch(1 0 0 / 12%) 22%,
+    oklch(1 0 0 / 12%) 55%,
+    oklch(0.9 0.12 220 / 80%) 78%,
+    oklch(0.84 0.15 196 / 90%)
+  );
+  animation: electric-spin 5s linear infinite;
+}
+
+/* Aurora blobs: slow-drifting colour fields */
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -6%, 0) scale(1.12);
+  }
+}
+
+@utility aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  animation: aurora-drift 14s ease-in-out infinite;
+}
+
+/* ---------- CSS 3D "Be" fallback (no-WebGL hero) ---------- */
+.css3d-scene {
+  perspective: 900px;
+}
+
+.css3d-float {
+  animation: css3d-float 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes css3d-float {
+  0%,
+  100% {
+    transform: translateY(0) rotateY(-7deg) rotateX(2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotateY(7deg) rotateX(-2deg);
+  }
+}
+
+/* Extruded lettering: stacked shadows fake the 3D depth */
+.css3d-be {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(9rem, 34vw, 22rem);
+  line-height: 0.8;
+  text-align: center;
+  color: #dff2f6;
+  text-shadow:
+    1px 1px 0 #9fd8e2,
+    2px 2px 0 #7ccbd9,
+    3px 3px 0 #5fd3e6,
+    4px 4px 0 #4ab8cc,
+    5px 5px 0 #3799ad,
+    6px 6px 0 #277a8d,
+    8px 8px 0 #18596a,
+    10px 10px 0 #0f3d49,
+    14px 14px 0 #0a2a33,
+    18px 18px 0 #071e26,
+    24px 30px 44px rgba(0, 0, 0, 0.65),
+    0 0 60px oklch(0.84 0.15 196 / 35%);
+}
+
+.css3d-bracket {
+  position: relative;
+  height: 26px;
+  margin: 10px auto 0;
+  width: min(58vw, 430px);
+}
+
+.css3d-bar {
+  position: absolute;
+  background: linear-gradient(180deg, #1d3a41, #0d1416);
+  box-shadow:
+    0 0 18px oklch(0.84 0.15 196 / 55%),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.css3d-bar-left,
+.css3d-bar-right {
+  width: 12px;
+  height: 26px;
+  bottom: 10px;
+}
+
+.css3d-bar-left {
+  left: 0;
+}
+
+.css3d-bar-right {
+  right: 0;
+}
+
+.css3d-bar-bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+}
+
+.css3d-rings {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.css3d-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1.5px solid;
+  animation: css3d-spin 26s linear infinite;
+}
+
+.css3d-ring-a {
+  width: min(88vw, 640px);
+  aspect-ratio: 1;
+  border-color: rgba(154, 164, 168, 0.5);
+  transform: rotateX(68deg) rotateZ(20deg);
+}
+
+.css3d-ring-b {
+  width: min(100vw, 740px);
+  aspect-ratio: 1;
+  border-color: rgba(95, 211, 230, 0.4);
+  transform: rotateX(62deg) rotateZ(-14deg);
+  animation: css3d-spin-b 34s linear infinite reverse;
+}
+
+@keyframes css3d-spin {
+  to {
+    transform: rotateX(68deg) rotateZ(380deg);
+  }
+}
+
+@keyframes css3d-spin-b {
+  to {
+    transform: rotateX(62deg) rotateZ(346deg);
+  }
+}
+
+/* Reduced motion: every decorative animation above goes still, content stays */
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer,
+  .electric-frame,
+  .aurora-blob,
+  .marquee-track,
+  .css3d-float,
+  .css3d-ring {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }

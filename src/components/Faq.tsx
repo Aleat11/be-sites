@@ -5,7 +5,7 @@ import { GlassCard } from "./site";
 export const faqs = [
   {
     q: "What is included in a website project?",
-    a: "Every project is scoped around your business, services, proof, and inquiry process. You receive a clear written scope, agreed milestones, a fast mobile experience, and ownership at handoff. A 1–3 page website is a flat $850.",
+    a: "Every project is scoped around your business, services, proof, and inquiry process. You receive a clear written scope, agreed milestones, a fast mobile experience, and ownership at handoff. A 1-3 page website is a flat $850.",
   },
   {
     q: "How long does a website project take?",
@@ -13,19 +13,19 @@ export const faqs = [
   },
   {
     q: "Do I need to pay for hosting?",
-    a: "Hosting is free-tier and blazing fast with unlimited bandwidth — no surprise overage bills. You only pay ~$10/year for the domain, registered in your name so you own it outright.",
+    a: "Hosting is fast with unlimited bandwidth, so there are no surprise overage bills. You only pay ~$10/year for the domain, registered in your name so you own it outright.",
   },
   {
     q: "What is the Care Plan and do I need it?",
-    a: "It's $79/month: hosting and SSL management, monthly backups, one hour of content edits, security updates, uptime monitoring, and a quarterly refresh. It's optional — but clients who skip it usually end up with a site that quietly goes stale.",
+    a: "It's $79/month: hosting, security updates, monthly backups, one hour of content edits, uptime monitoring, and a quarterly refresh. It's optional. Clients who skip it usually end up with a site that quietly goes stale.",
   },
   {
     q: "How do payments work?",
-    a: "Payment stages are set out in the written project scope, alongside deliverables, milestones, and review points. You know what is due and when before the project begins.",
+    a: "You see a free live preview before you pay a dollar. After that, it is 50% deposit to start and the final 50% only after you approve your live site. You know what is due and when before the project begins.",
   },
   {
     q: "Will my site actually rank on Google?",
-    a: "Every build ships with clean semantic HTML, title tags and meta descriptions, alt text, LocalBusiness JSON-LD schema, sub-2.5s load times, and a fully optimized Google Business Profile. That combination is what wins local search — most of your competitors have none of it.",
+    a: "Your site is built so Google can find your business and match it to nearby searches: clear service pages, accurate business details, fast load times, and a Google Business Profile set up for local calls. Rankings depend on your market and competition, so we do not promise a position. What we control is a site that turns visits into calls and quote requests.",
   },
   {
     q: "Can I edit the site myself later?",
