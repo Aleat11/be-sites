@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 /* Cursor-following ambient glow */
 export function CursorGlow() {
@@ -25,12 +25,14 @@ export function CursorGlow() {
   );
 }
 
-/* Kinetic hover word: top layer slides out, accent layer slides in */
+/* Kinetic hover word: top layer slides out, accent layer slides in.
+   The accent layer is a CSS ::after fed by data-text, so the words exist
+   ONCE in the DOM — the old two-span version doubled every heading in
+   text extraction (crawlers, readers) even though it rendered once. */
 export function Kinetic({ children }: { children: string }) {
   return (
-    <span className="kinetic">
+    <span className="kinetic" data-text={children}>
       <span>{children}</span>
-      <span aria-hidden>{children}</span>
     </span>
   );
 }
@@ -128,7 +130,9 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
-/* Count-up stat */
+/* Static stat — renders the real number in HTML (no count-up animation).
+   The animated counter stayed at 0 for crawlers, screenshots, and anyone who
+   never scrolled it into view, so the site showed "$0 / 0 days / 0%". */
 export function Stat({
   value,
   prefix = "",
@@ -140,32 +144,17 @@ export function Stat({
   suffix?: string;
   label: string;
 }) {
-  const [n, setN] = useState(0);
-  const started = useRef(false);
-
-  const run = () => {
-    if (started.current) return;
-    started.current = true;
-    const start = performance.now();
-    const tick = (t: number) => {
-      const p = Math.min((t - start) / 1200, 1);
-      setN(Math.round(value * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-
   return (
-    <motion.div viewport={{ once: true, amount: 0.4 }} onViewportEnter={run}>
+    <div>
       <div className="font-display text-4xl font-semibold tracking-tight md:text-5xl">
         <span className="text-accent">{prefix}</span>
-        {n.toLocaleString()}
+        {value.toLocaleString()}
         <span className="text-accent">{suffix}</span>
       </div>
       <div className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
         {label}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
